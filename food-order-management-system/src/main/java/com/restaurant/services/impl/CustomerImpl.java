@@ -22,7 +22,6 @@ public class CustomerImpl implements CustomerService {
     @Override
     public ResponseEntity<ResponseStructure<CustomerModel>> createCustomer(CustomerModel customer)
     {
-
         ResponseStructure<CustomerModel> res = new ResponseStructure<>();
         if (customer.getEmail() == null || customer.getEmail().isEmpty()) {
             throw new RuntimeException("Email is required");
