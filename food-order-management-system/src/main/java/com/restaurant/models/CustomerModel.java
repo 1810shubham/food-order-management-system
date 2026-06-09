@@ -10,7 +10,7 @@ import java.util.List;
 public class CustomerModel extends BaseModel{
     @OneToMany(mappedBy = "customer")
     @JsonIgnore
-    private List<OrderModel> order;
+    private List<OrderModel> orders;
 
 
     private String name;
@@ -22,12 +22,12 @@ public class CustomerModel extends BaseModel{
     private Long contact;
     private String address;
 
-    public List<OrderModel> getOrder() {
-        return order;
+    public List<OrderModel> getOrders() {
+        return orders;
     }
 
-    public void setOrder(List<OrderModel> order) {
-        this.order = order;
+    public void setOrders(List<OrderModel> orders) {
+        this.orders = orders;
     }
 
     public String getName() {

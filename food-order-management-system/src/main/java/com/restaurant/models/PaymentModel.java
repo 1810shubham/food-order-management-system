@@ -10,7 +10,6 @@ public class PaymentModel extends BaseModel{
 
     @OneToOne
     @JoinColumn(name = "order_id")
-    @JsonIgnore
     private OrderModel order;
 
     @Enumerated(EnumType.STRING)

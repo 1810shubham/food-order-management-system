@@ -10,13 +10,13 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 @Entity
+@Table(name = "orders")
 public class OrderModel extends BaseModel{
 
     @ManyToOne
     private CustomerModel customer;
 
-    @OneToOne(cascade = CascadeType.ALL)
-    @JoinColumn(name = "payment_id")
+    @OneToOne(mappedBy = "order", cascade = CascadeType.ALL)
     private PaymentModel payment;
 
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
@@ -27,6 +27,7 @@ public class OrderModel extends BaseModel{
     private LocalDateTime orderDateTime;
 
     @Enumerated(EnumType.STRING)
+    @Column(length = 30)
     private OrderStatus status;
     private Double totalAmount;
 

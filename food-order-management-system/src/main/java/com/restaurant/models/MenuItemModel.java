@@ -11,7 +11,7 @@ import java.util.List;
 public class MenuItemModel extends BaseModel{
     @OneToMany(mappedBy = "menuItem")
     @JsonIgnore
-    private List<OrderItemModel> orderItem;
+    private List<OrderItemModel> orderItems;
     @ManyToOne
     private RestaurantModel restaurant;
 
@@ -19,12 +19,12 @@ public class MenuItemModel extends BaseModel{
     private Double price;
     private Boolean availability=true;
 
-    public List<OrderItemModel> getOrderItem() {
-        return orderItem;
+    public List<OrderItemModel> getOrderItems() {
+        return orderItems;
     }
 
-    public void setOrderItem(List<OrderItemModel> orderItem) {
-        this.orderItem = orderItem;
+    public void setOrderItems(List<OrderItemModel> orderItems) {
+        this.orderItems = orderItems;
     }
 
     public RestaurantModel getRestaurant() {
